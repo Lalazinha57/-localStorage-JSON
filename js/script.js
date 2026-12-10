@@ -22,8 +22,27 @@
 
 // Escreva o código do Bloco 1 abaixo:
 
+const inputApelido = document.querySelector('#input-apelido');
+const btnApelido = document.querySelector('#btn-salvar-apelido');
+const salvoApelido = document.querySelector('#apelido-salvo');
 
+btnApelido.addEventListener('click', function(){
+  let apelido = inputApelido.value.trim();
 
+  if (apelido !== "") {
+
+    localStorage.setItem('apelidoUsuario', apelido)
+
+    salvoApelido.textContent = apelido
+  }
+
+const apelidoExistente = localStorage.getItem("apelidoUsuario");
+
+if (apelidoExistente) {
+
+    salvoApelido.textContent = apelidoExistente;
+}
+})
 
 
 /* ==========================================================================
@@ -44,9 +63,23 @@
 
 // Escreva o código do Bloco 2 abaixo:
 
+const btnLimpar = document.querySelector(' #btn-limpar-apelido');
+
+btnLimpar.addEventListener('click', function(){
+
+localStorage.removeItem('apelidoUsuario');
+
+salvoApelido.textContent = "Visitante"
+
+})
+
+const btnTema = document.querySelector('#btn-tema');
 
 
+btnTema.addEventListener('click', function(){
 
+
+})
 
 /* ==========================================================================
    BLOCO 3: SERIALIZANDO E RESTAURANDO ARRAYS (JSON.stringify & JSON.parse)
