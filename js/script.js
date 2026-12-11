@@ -26,7 +26,7 @@ const inputApelido = document.querySelector('#input-apelido');
 const btnApelido = document.querySelector('#btn-salvar-apelido');
 const salvoApelido = document.querySelector('#apelido-salvo');
 
-btnApelido.addEventListener('click', function(){
+btnApelido.addEventListener('click', function () {
   let apelido = inputApelido.value.trim();
 
   if (apelido !== "") {
@@ -36,12 +36,12 @@ btnApelido.addEventListener('click', function(){
     salvoApelido.textContent = apelido
   }
 
-const apelidoExistente = localStorage.getItem("apelidoUsuario");
+  const apelidoExistente = localStorage.getItem("apelidoUsuario");
 
-if (apelidoExistente) {
+  if (apelidoExistente) {
 
     salvoApelido.textContent = apelidoExistente;
-}
+  }
 })
 
 
@@ -65,20 +65,27 @@ if (apelidoExistente) {
 
 const btnLimpar = document.querySelector(' #btn-limpar-apelido');
 
-btnLimpar.addEventListener('click', function(){
+btnLimpar.addEventListener('click', function () {
 
-localStorage.removeItem('apelidoUsuario');
+  localStorage.removeItem('apelidoUsuario');
 
-salvoApelido.textContent = "Visitante"
+  salvoApelido.textContent = "Visitante"
 
 })
 
 const btnTema = document.querySelector('#btn-tema');
+const temaPreferido =localStorage.getItem('temaPreferido')
 
+if (temaPreferido === "claro") {
+  document.body.classList.add('tema-claro')
+} else {
+  document.body.classList.remove('tema-escuro')
+}
 
-btnTema.addEventListener('click', function(){
-
-
+btnTema.addEventListener('click', function () {
+  document.body.classList.toggle('tema-claro')
+  const temaAtual = localStorage.getItem('temaPreferido');
+  localStorage.setItem('temaPreferido', temaAtual === 'claro' ? 'escuro' : 'claro')
 })
 
 /* ==========================================================================
@@ -99,9 +106,66 @@ btnTema.addEventListener('click', function(){
    ========================================================================== */
 
 // Escreva o código do Bloco 3 abaixo:
+const anotacao = document.querySelector('#form-anotacao');
+const inputAnotacao = document.querySelector('#input-anotacao');
+const listaAnotacao = document.querySelector('#lista-anotacoes');
+const totalAnotacao = document.querySelector('#total-anotacoes');
+
+let minhasNotas = JSON.parse(localStorage.getItem('minhasNotas')) || [];
+
+function renderizarNotas() {
+
+    listaAnotacao.innerHTML = "";
+
+    minhasNotas.forEach(function(nota) {
+
+        const li = document.createElement("li");
+
+        li.textContent = nota;
+
+        listaAnotacao.appendChild(li);
+
+    });
+
+    totalAnotacao.textContent = minhasNotas.length;
+
+    if (minhasNotas.length === 0) {
+        listaAnotacao.textContent = "Nenhuma anotação salva ainda.";
+    }
+
+}
 
 
 
+anotacao.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const texto = inputAnotacao.value.trim();
+
+    if (texto !== "") {
+
+        minhasNotas.push(texto);
+
+        localStorage.setItem("minhasNotas", JSON.stringify(minhasNotas));
+
+        anotacao.reset();
+
+        renderizarNotas();
+    }
+
+});
+
+const btnLimparNotas = document.querySelector('#btn-limpar-notas')
+
+btnLimparNotas.addEventListener("click", function() {
+
+    minhasNotas = [];
+
+    localStorage.removeItem("minhasNotas");
+
+    renderizarNotas();
+});
 
 
 /* ==========================================================================
